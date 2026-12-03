@@ -15,11 +15,11 @@
 <div class="field"><label for="prevention">Prevent <span>1× baseline</span></label><input id="prevention" type="number" min="0" step="any" inputmode="decimal" data-factor="1" placeholder="Enter an amount"></div>
 <div class="field"><label for="internal">Internal Failure <span>10× baseline</span></label><input id="internal" type="number" min="0" step="any" inputmode="decimal" data-factor="10" placeholder="Enter an amount"></div>
 <div class="field"><label for="external">External Failure <span>100× baseline</span></label><input id="external" type="number" min="0" step="any" inputmode="decimal" data-factor="100" placeholder="Enter an amount"></div>
-<div class="field"><label for="reputation">Reputational Harm <span>10,000× baseline × escape likelihood</span></label><input id="reputation" type="number" readonly placeholder="Enter amount and likelihood"></div>
+<div class="field"><label for="reputation">Reputational Harm <span>10,000× Internal Failure × escape likelihood</span></label><input id="reputation" type="number" readonly placeholder="Enter amount and likelihood"></div>
 </div>
 <label for="escape" style="display:block;margin-top:1.25rem">Likelihood of defect escape (%)</label>
 <input id="escape" name="escape" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="Enter a percentage from 0 to 100" style="max-width:22rem">
-<p class="note">Reputational Harm = Prevent × 10,000 × (likelihood ÷ 100).</p>
+<p class="note">Reputational Harm = Internal Failure × 10,000 × (likelihood ÷ 100).</p>
 <p class="error" id="error" role="alert"></p><button type="reset">Clear values</button></form>
 <p class="note">This illustrative model uses the 1–10–100 concept alongside a 10,000× reputational-harm assumption. Actual costs vary by situation; the ratios are assumptions, not measured outcomes. Inspired by Philip Crosby’s emphasis on prevention in <em>Quality Is Free</em>.</p></section></main>
 <script>
@@ -30,7 +30,7 @@ function updateReputation(){
   error.textContent='';
   if(escape.value!=='' && !escape.validity.valid){reputation.value='';error.textContent='Enter a likelihood between 0 and 100.';return;}
   if(baseline===null || escape.value===''){reputation.value='';return;}
-  const value=baseline*10000*(Number(escape.value)/100);
+  const value=baseline*10*10000*(Number(escape.value)/100);
   if(!Number.isFinite(value)){reputation.value='';error.textContent='Amount is outside the supported range.';return;}
   reputation.value=display(value);
 }
