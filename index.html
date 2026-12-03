@@ -16,7 +16,11 @@
 <div class="field"><label for="internal">Internal Failure <span>10× baseline</span></label><input id="internal" type="number" min="0" step="any" inputmode="decimal" data-factor="10" placeholder="Enter an amount"></div>
 <div class="field"><label for="external">External Failure <span>100× baseline</span></label><input id="external" type="number" min="0" step="any" inputmode="decimal" data-factor="100" placeholder="Enter an amount"></div>
 <div class="field"><label for="reputation">Reputational Harm <span>10,000× baseline</span></label><input id="reputation" type="number" min="0" step="any" inputmode="decimal" data-factor="10000" placeholder="Enter an amount"></div>
-</div><p class="error" id="error" role="alert"></p><button type="reset">Clear values</button></form>
+</div>
+<label for="escape" style="display:block;margin-top:1.25rem">Likelihood of defect escape (%)</label>
+<input id="escape" name="escape" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="Enter a percentage from 0 to 100" style="max-width:22rem">
+<p class="note">This likelihood is recorded here as an input; it does not change the calculated amounts.</p>
+<p class="error" id="error" role="alert"></p><button type="reset">Clear values</button></form>
 <p class="note">This illustrative model uses the 1–10–100 concept alongside a 10,000× reputational-harm assumption. Actual costs vary by situation; the ratios are assumptions, not measured outcomes. Inspired by Philip Crosby’s emphasis on prevention in <em>Quality Is Free</em>.</p></section></main>
 <script>
 const form=document.getElementById('calculator'), fields=[...form.querySelectorAll('input')], error=document.getElementById('error');
