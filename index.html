@@ -23,7 +23,7 @@
 <p class="error" id="error" role="alert"></p><button type="reset">Clear values</button></form>
 <p class="note">This illustrative model uses the 1–10–100 concept alongside a 10,000× reputational-harm assumption. Actual costs vary by situation; the ratios are assumptions, not measured outcomes. Inspired by Philip Crosby’s emphasis on prevention in <em>Quality Is Free</em>.</p></section></main>
 <script>
-const form=document.getElementById('calculator'), fields=[...form.querySelectorAll('input')], error=document.getElementById('error');
+const form=document.getElementById('calculator'), fields=[...form.querySelectorAll('input[data-factor]')], error=document.getElementById('error');
 function display(n){return String(Number(n.toPrecision(12)));}
 fields.forEach(field=>field.addEventListener('input',()=>{error.textContent='';if(field.value===''){fields.forEach(f=>{if(f!==field)f.value=''});return}const amount=Number(field.value),base=amount/Number(field.dataset.factor);if(!Number.isFinite(amount)||amount<0||!Number.isFinite(base*10000)){error.textContent='Enter a valid nonnegative amount within the supported range.';fields.forEach(f=>{if(f!==field)f.value=''});return}fields.forEach(f=>{if(f!==field)f.value=display(base*Number(f.dataset.factor));});}));
 form.addEventListener('reset',()=>{error.textContent='';});
