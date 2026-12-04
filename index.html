@@ -18,7 +18,7 @@
 <div class="field"><label for="reputation">Reputational Harm <span>10,000× Internal Failure × escape likelihood</span></label><input id="reputation" type="number" readonly placeholder="Enter amount and likelihood"></div>
 </div>
 <label for="escape" style="display:block;margin-top:1.25rem">Likelihood of defect escape (%)</label>
-<input id="escape" name="escape" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="Enter a percentage from 0 to 100" style="max-width:22rem">
+<input id="escape" name="escape" type="number" min="0" max="100" step="1" inputmode="numeric" placeholder="Enter a whole number from 0 to 100" style="max-width:22rem">
 <label for="affected-units" style="display:block;margin-top:1.25rem">Estimated units in the field potentially affected</label>
 <input id="affected-units" name="affected-units" type="number" min="0" step="1" inputmode="numeric" placeholder="Enter a number of units" style="max-width:22rem">
 <p class="note">Reputational Harm = Internal Failure × 10,000 × (likelihood ÷ 100). The unit estimate does not yet affect this calculation.</p>
@@ -30,7 +30,7 @@ let baseline=null;
 function display(n){return String(Number(n.toPrecision(12)));}
 function updateReputation(){
   error.textContent='';
-  if(escape.value!=='' && !escape.validity.valid){reputation.value='';error.textContent='Enter a likelihood between 0 and 100.';return;}
+  if(escape.value!=='' && !escape.validity.valid){reputation.value='';error.textContent='Enter a whole-number likelihood from 0 to 100.';return;}
   if(baseline===null || escape.value===''){reputation.value='';return;}
   const value=baseline*10*10000*(Number(escape.value)/100);
   if(!Number.isFinite(value)){reputation.value='';error.textContent='Amount is outside the supported range.';return;}
