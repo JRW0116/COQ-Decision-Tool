@@ -19,7 +19,9 @@
 </div>
 <label for="escape" style="display:block;margin-top:1.25rem">Likelihood of defect escape (%)</label>
 <input id="escape" name="escape" type="number" min="0" max="100" step="any" inputmode="decimal" placeholder="Enter a percentage from 0 to 100" style="max-width:22rem">
-<p class="note">Reputational Harm = Internal Failure × 10,000 × (likelihood ÷ 100).</p>
+<label for="affected-units" style="display:block;margin-top:1.25rem">Estimated units in the field potentially affected</label>
+<input id="affected-units" name="affected-units" type="number" min="0" step="1" inputmode="numeric" placeholder="Enter a number of units" style="max-width:22rem">
+<p class="note">Reputational Harm = Internal Failure × 10,000 × (likelihood ÷ 100). The unit estimate does not yet affect this calculation.</p>
 <p class="error" id="error" role="alert"></p><button type="reset">Clear values</button></form>
 <p class="note">This illustrative model uses the 1–10–100 concept alongside a 10,000× reputational-harm assumption. Actual costs vary by situation; the ratios are assumptions, not measured outcomes. Inspired by Philip Crosby’s emphasis on prevention in <em>Quality Is Free</em>.</p></section></main>
 <script>
