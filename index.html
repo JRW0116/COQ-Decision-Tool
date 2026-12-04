@@ -13,7 +13,7 @@
 <section class="panel" aria-labelledby="estimate-title"><h2 id="estimate-title">Compare potential impact</h2><p class="hint">Enter a nonnegative amount in one of the first three categories. Values use the same currency or unit.</p>
 <form id="calculator"><div class="grid">
 <div class="field"><label for="prevention">Prevent <span>1× baseline</span></label><input id="prevention" type="number" min="0" step="any" inputmode="decimal" data-factor="1" placeholder="Enter an amount"></div>
-<div class="field"><label for="internal">Internal Failure <span>10× baseline</span></label><input id="internal" type="number" min="0" step="any" inputmode="decimal" data-factor="10" placeholder="Enter an amount"></div>
+<div class="field"><label for="internal">Internal Failure <span>10× baseline</span></label><input id="internal" type="number" min="0" step="any" inputmode="decimal" data-factor="10" placeholder="Enter an amount"><label for="internal-units" style="margin-top:1rem">Units impacted by internal failure</label><input id="internal-units" name="internal-units" type="number" min="0" step="1" inputmode="numeric" placeholder="Enter a number of units"></div>
 <div class="field"><label for="external">External Failure <span>100× baseline</span></label><input id="external" type="number" min="0" step="any" inputmode="decimal" data-factor="100" placeholder="Enter an amount"></div>
 <div class="field"><label for="reputation">Reputational Harm <span>10,000× Internal Failure × escape likelihood</span></label><input id="reputation" type="number" readonly placeholder="Enter amount and likelihood"></div>
 </div>
